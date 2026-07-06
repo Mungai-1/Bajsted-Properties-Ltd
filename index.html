@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bajsted Properties Ltd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12181B;
+    --paper:#F6F4EE;
+    --paper-dim:#EDE9DF;
+    --forest:#1F3B33;
+    --forest-light:#2C5347;
+    --gold:#C9A227;
+    --gold-soft:#E4C766;
+    --clay:#8B5E3C;
+    --slate:#5C6660;
+    --white:#FFFFFF;
+    --line: rgba(18,24,27,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{ font-family:'Fraunces', serif; font-weight:600; line-height:1.08; letter-spacing:-0.01em;}
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ text-decoration:none; color:inherit; }
+  img{ max-width:100%; display:block; }
+  button{ font-family:inherit; cursor:pointer; border:none; background:none; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 28px; }
+  ::selection{ background:var(--gold); color:var(--ink); }
+
+  /* ---- Nav ---- */
+  #site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,244,238,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  #site-nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:76px; }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand .mark{ width:34px; height:34px; border-radius:3px; background:var(--forest); position:relative; flex-shrink:0; }
+  .brand .mark::after{
+    content:""; position:absolute; inset:8px; border:1.5px solid var(--gold-soft);
+  }
+  .brand .name{ font-family:'Fraunces', serif; font-weight:600; font-size:1.18rem; letter-spacing:0.01em; }
+  .brand .name span{ color:var(--forest); }
+  .nav-links{ display:flex; align-items:center; gap:34px; font-size:0.92rem; font-weight:500; }
+  .nav-links a{ opacity:0.75; transition:opacity .2s; }
+  .nav-links a:hover{ opacity:1; }
+  .nav-cta{
+    background:var(--forest); color:var(--paper); padding:10px 20px; border-radius:2px;
+    font-size:0.88rem; font-weight:600; letter-spacing:0.02em;
+    transition:background .2s;
+  }
+  .nav-cta:hover{ background:var(--forest-light); }
+  .nav-toggle{ display:none; }
+
+  /* ---- Hero ---- */
+  #hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(ellipse 900px 500px at 85% -10%, rgba(201,162,39,0.16), transparent 60%),
+      linear-gradient(180deg, var(--ink) 0%, var(--forest) 130%);
+    color:var(--paper);
+    padding: 120px 0 90px;
+  }
+  #hero .plot-lines{
+    position:absolute; inset:0; opacity:0.14; pointer-events:none;
+  }
+  #hero .wrap{ position:relative; z-index:2; display:grid; grid-template-columns:1.15fr 0.85fr; gap:60px; align-items:end; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--gold-soft); margin-bottom:22px;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--gold-soft); }
+  #hero h1{
+    font-size:clamp(2.4rem, 5vw, 4.1rem); color:var(--paper);
+    max-width:11.5ch;
+  }
+  #hero h1 em{ font-style:italic; color:var(--gold-soft); }
+  #hero p.lede{ margin-top:24px; max-width:46ch; color:rgba(246,244,238,0.72); font-size:1.05rem; }
+  .hero-actions{ display:flex; gap:14px; margin-top:36px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--gold); color:var(--ink); padding:15px 26px; border-radius:2px;
+    font-weight:600; font-size:0.92rem; transition:transform .2s, background .2s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary:hover{ background:var(--gold-soft); transform:translateY(-1px); }
+  .btn-ghost{
+    border:1px solid rgba(246,244,238,0.35); color:var(--paper); padding:15px 26px; border-radius:2px;
+    font-weight:600; font-size:0.92rem; transition:border-color .2s, background .2s;
+  }
+  .btn-ghost:hover{ background:rgba(246,244,238,0.08); border-color:rgba(246,244,238,0.6); }
+
+  .hero-deed{
+    background:var(--paper); color:var(--ink); padding:26px; border-radius:2px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+    position:relative;
+  }
+  .hero-deed::before{
+    content:""; position:absolute; left:0; right:0; top:50%; height:0;
+    border-top:2px dashed rgba(18,24,27,0.15);
+  }
+  .hero-deed .row{ display:flex; justify-content:space-between; padding:9px 0; font-size:0.86rem; border-bottom:1px dotted var(--line); }
+  .hero-deed .row:last-child{ border-bottom:none; }
+  .hero-deed .row span:first-child{ color:var(--slate); }
+  .hero-deed .row span:last-child{ font-family:'IBM Plex Mono', monospace; font-weight:500; }
+  .hero-deed .cap{ font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--clay); margin-bottom:14px; }
+
+  .stat-strip{ background:var(--ink); color:var(--paper); }
+  .stat-strip .wrap{ display:flex; justify-content:space-between; padding:26px 28px; flex-wrap:wrap; gap:20px; }
+  .stat{ text-align:left; }
+  .stat .num{ font-family:'Fraunces', serif; font-size:1.7rem; color:var(--gold-soft); }
+  .stat .label{ font-size:0.76rem; color:rgba(246,244,238,0.6); text-transform:uppercase; letter-spacing:0.08em; margin-top:2px;}
+
+  /* ---- Section heads ---- */
+  .section{ padding:96px 0; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; gap:24px; flex-wrap:wrap; }
+  .section-head .eyebrow{ color:var(--clay); }
+  .section-head .eyebrow::before{ background:var(--clay); }
+  .section-head h2{ font-size:clamp(1.8rem, 3.4vw, 2.6rem); }
+  .section-head p{ color:var(--slate); max-width:40ch; }
+
+  /* ---- Filters ---- */
+  .filters{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:38px; }
+  .filters select, .filters input{
+    font-family:inherit; padding:11px 14px; border:1px solid var(--line); background:var(--white);
+    border-radius:2px; font-size:0.88rem; color:var(--ink);
+  }
+  .filters input{ flex:1; min-width:180px; }
+
+  /* ---- Listings grid : the "deed" cards, signature element ---- */
+  .listings-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; }
+  .property-card{
+    background:var(--white); border:1px solid var(--line); border-radius:2px; overflow:hidden;
+    transition:transform .25s ease, box-shadow .25s ease; cursor:pointer; position:relative;
+  }
+  .property-card:hover{ transform:translateY(-4px); box-shadow:0 22px 40px -22px rgba(18,24,27,0.35); }
+  .property-card .img-wrap{ position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--paper-dim); }
+  .property-card .img-wrap img{ width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
+  .property-card:hover .img-wrap img{ transform:scale(1.06); }
+  .stamp{
+    position:absolute; top:14px; left:14px; font-family:'IBM Plex Mono', monospace; font-size:0.68rem;
+    letter-spacing:0.08em; text-transform:uppercase; padding:6px 10px; border-radius:1px;
+    background:rgba(18,24,27,0.82); color:var(--gold-soft); border:1px solid rgba(228,199,102,0.4);
+  }
+  .stamp.rent{ color:var(--paper); background:rgba(31,59,51,0.9); border-color:rgba(246,244,238,0.3); }
+  .featured-tag{
+    position:absolute; top:14px; right:14px; background:var(--gold); color:var(--ink); font-size:0.66rem;
+    font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:6px 9px; border-radius:1px;
+  }
+  .card-body{ padding:20px 20px 22px; }
+  .card-body .price{ font-family:'IBM Plex Mono', monospace; font-size:1.15rem; color:var(--forest); font-weight:500; }
+  .card-body .price small{ font-size:0.68rem; color:var(--slate); font-weight:400; }
+  .card-body h3{ font-size:1.12rem; margin-top:8px; font-weight:600; }
+  .card-body .loc{ font-size:0.85rem; color:var(--slate); margin-top:4px; display:flex; align-items:center; gap:6px; }
+  .perf-row{
+    display:flex; gap:16px; margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);
+    font-size:0.78rem; color:var(--slate);
+  }
+  .perf-row b{ color:var(--ink); font-family:'IBM Plex Mono', monospace; font-weight:500; }
+  .empty-state{ text-align:center; padding:60px 20px; color:var(--slate); border:1px dashed var(--line); border-radius:2px; }
+
+  /* ---- About ---- */
+  #about{ background:var(--paper-dim); }
+  .about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center; }
+  .about-grid blockquote{ font-family:'Fraunces', serif; font-size:1.5rem; font-style:italic; color:var(--forest); line-height:1.35; }
+  .about-grid p{ color:var(--slate); margin-top:18px; }
+  .value-list{ display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:10px; }
+  .value-list .v-num{ font-family:'IBM Plex Mono', monospace; color:var(--clay); font-size:0.8rem; }
+  .value-list h4{ font-size:1.02rem; margin-top:6px; }
+  .value-list p{ font-size:0.88rem; margin-top:6px; }
+
+  /* ---- Contact ---- */
+  #contact .wrap{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+  .contact-card{ background:var(--ink); color:var(--paper); padding:44px; border-radius:2px; }
+  .contact-card h3{ color:var(--gold-soft); font-size:1.4rem; }
+  .contact-line{ display:flex; align-items:center; gap:14px; margin-top:22px; font-size:0.98rem; }
+  .contact-line .ico{ width:36px; height:36px; border:1px solid rgba(246,244,238,0.25); border-radius:2px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  #contact-form{ display:flex; flex-direction:column; gap:14px; }
+  #contact-form input, #contact-form textarea{
+    font-family:inherit; padding:14px 16px; border:1px solid var(--line); background:var(--white); border-radius:2px; font-size:0.92rem;
+  }
+  #contact-form textarea{ min-height:120px; resize:vertical; }
+  #contact-form label{ font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate); margin-bottom:-8px; }
+
+  /* ---- Footer ---- */
+  footer{ background:var(--ink); color:rgba(246,244,238,0.55); padding:44px 0 0; font-size:0.85rem; }
+  footer .wrap{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+  footer a{ color:rgba(246,244,238,0.55); }
+  footer a:hover{ color:var(--gold-soft); }
+  footer .admin-strip{
+    margin-top:30px; border-top:1px solid rgba(246,244,238,0.1); padding:16px 28px;
+    justify-content:center; font-size:0.76rem;
+  }
+  footer .admin-strip a{ color:rgba(246,244,238,0.32); letter-spacing:0.03em; }
+  footer .admin-strip a:hover{ color:rgba(246,244,238,0.6); }
+
+  /* ---- Floating WhatsApp button ---- */
+  .wa-float{
+    position:fixed; bottom:26px; right:26px; z-index:80;
+    width:58px; height:58px; border-radius:50%; background:#25D366; color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px rgba(0,0,0,0.28);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .wa-float:hover{ transform:translateY(-3px) scale(1.04); box-shadow:0 14px 32px rgba(0,0,0,0.34); }
+  @media (max-width:620px){
+    .wa-float{ width:52px; height:52px; bottom:18px; right:18px; }
+  }
+
+  /* ---- Modal ---- */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(18,24,27,0.72); z-index:100; display:none;
+    align-items:flex-start; justify-content:center; overflow-y:auto; padding:50px 20px;
+  }
+  .modal-backdrop.open{ display:flex; }
+  .modal{ background:var(--paper); max-width:860px; width:100%; border-radius:3px; overflow:hidden; }
+  .modal-img{ aspect-ratio:16/9; background:var(--paper-dim); overflow:hidden; }
+  .modal-img img{ width:100%; height:100%; object-fit:cover; }
+  .modal-body{ padding:36px; }
+  .modal-close{ position:absolute; top:16px; right:16px; z-index:2; background:rgba(18,24,27,0.7); color:var(--paper); width:36px; height:36px; border-radius:50%; font-size:1.1rem; }
+  .modal-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
+  .modal-body h2{ font-size:1.7rem; }
+  .modal-body .price{ font-family:'IBM Plex Mono', monospace; font-size:1.3rem; color:var(--forest); white-space:nowrap; }
+  .modal-specs{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin:26px 0; padding:20px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .modal-specs .s-num{ font-family:'IBM Plex Mono', monospace; font-size:1.2rem; }
+  .modal-specs .s-label{ font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate); margin-top:2px; }
+  .modal-body .desc{ color:var(--slate); line-height:1.7; }
+  .modal-actions{ display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; }
+
+  /* ---- Admin ---- */
+  #admin-view{ display:none; min-height:100vh; background:var(--paper); }
+  body.admin-mode #public-view{ display:none; }
+  body.admin-mode #admin-view{ display:block; }
+
+  .admin-login{ min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--ink); }
+  .admin-login-card{ background:var(--paper); padding:44px; width:100%; max-width:380px; border-radius:3px; }
+  .admin-login-card h2{ font-size:1.5rem; }
+  .admin-login-card p{ color:var(--slate); font-size:0.88rem; margin-top:8px; }
+  .admin-login-card input{ width:100%; margin-top:22px; padding:13px 16px; border:1px solid var(--line); border-radius:2px; font-family:inherit; font-size:0.95rem; }
+  .admin-login-card button{ width:100%; margin-top:14px; background:var(--forest); color:var(--paper); padding:13px; border-radius:2px; font-weight:600; }
+  .admin-login-card .err{ color:#B3452F; font-size:0.82rem; margin-top:10px; display:none; }
+  .back-link{ display:inline-block; margin-top:20px; font-size:0.82rem; color:var(--slate); }
+
+  .admin-shell{ display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
+  .admin-side{ background:var(--ink); color:var(--paper); padding:32px 24px; }
+  .admin-side .brand{ margin-bottom:40px; }
+  .admin-side .brand .name{ color:var(--paper); }
+  .admin-nav a, .admin-nav button{ display:block; width:100%; text-align:left; padding:12px 14px; border-radius:2px; font-size:0.9rem; color:rgba(246,244,238,0.7); margin-bottom:4px; }
+  .admin-nav a.active, .admin-nav button:hover{ background:rgba(246,244,238,0.08); color:var(--paper); }
+  .admin-main{ padding:40px 44px; }
+  .admin-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; }
+  .admin-top h1{ font-size:1.7rem; }
+  .btn-add{ background:var(--gold); color:var(--ink); padding:12px 22px; border-radius:2px; font-weight:600; font-size:0.88rem; }
+
+  .admin-table{ width:100%; border-collapse:collapse; background:var(--white); border:1px solid var(--line); border-radius:2px; overflow:hidden; }
+  .admin-table th{ text-align:left; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate); padding:14px 16px; background:var(--paper-dim); }
+  .admin-table td{ padding:14px 16px; font-size:0.88rem; border-top:1px solid var(--line); vertical-align:middle; }
+  .admin-table img{ width:56px; height:42px; object-fit:cover; border-radius:2px; }
+  .admin-table .actions{ display:flex; gap:8px; }
+  .admin-table .actions button{ font-size:0.78rem; padding:6px 12px; border-radius:2px; border:1px solid var(--line); }
+  .admin-table .actions .edit-btn:hover{ background:var(--paper-dim); }
+  .admin-table .actions .del-btn{ color:#B3452F; border-color:#eecfc8; }
+  .admin-table .actions .del-btn:hover{ background:#FBEFEC; }
+  .badge{ font-size:0.72rem; padding:4px 9px; border-radius:20px; background:var(--paper-dim); }
+  .badge.sale{ background:#EFE6C8; color:#7A5E10; }
+  .badge.rent{ background:#DCE7E2; color:var(--forest); }
+
+  .admin-form-modal{ position:fixed; inset:0; background:rgba(18,24,27,0.6); z-index:200; display:none; align-items:flex-start; justify-content:center; overflow-y:auto; padding:40px 20px; }
+  .admin-form-modal.open{ display:flex; }
+  .admin-form{ background:var(--paper); width:100%; max-width:640px; border-radius:3px; padding:36px; }
+  .admin-form h3{ font-size:1.3rem; margin-bottom:20px; }
+  .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .form-grid .full{ grid-column:1/-1; }
+  .form-grid label{ font-size:0.76rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--slate); display:block; margin-bottom:6px; }
+  .form-grid input, .form-grid select, .form-grid textarea{
+    width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:2px; font-family:inherit; font-size:0.9rem; background:var(--white);
+  }
+  .form-grid textarea{ min-height:90px; resize:vertical; }
+  .form-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:24px; }
+  .form-actions button{ padding:12px 22px; border-radius:2px; font-weight:600; font-size:0.88rem; }
+  .form-actions .cancel{ border:1px solid var(--line); }
+  .form-actions .save{ background:var(--forest); color:var(--paper); }
+  .checkbox-row{ display:flex; align-items:center; gap:8px; }
+  .checkbox-row input{ width:auto; }
+  .img-preview{ width:100%; aspect-ratio:16/9; background:var(--paper-dim); border-radius:2px; overflow:hidden; margin-top:8px; }
+  .img-preview img{ width:100%; height:100%; object-fit:cover; }
+  .toast{
+    position:fixed; bottom:24px; right:24px; background:var(--ink); color:var(--paper); padding:14px 22px;
+    border-radius:2px; font-size:0.88rem; z-index:300; display:none; box-shadow:0 12px 30px rgba(0,0,0,0.3);
+  }
+  .toast.show{ display:block; animation:fadein .2s ease; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  .loading-row{ text-align:center; padding:50px; color:var(--slate); }
+
+  @media (max-width: 900px){
+    #hero .wrap{ grid-template-columns:1fr; }
+    .listings-grid{ grid-template-columns:1fr 1fr; }
+    .about-grid{ grid-template-columns:1fr; }
+    #contact .wrap{ grid-template-columns:1fr; }
+    .admin-shell{ grid-template-columns:1fr; }
+    .admin-side{ display:flex; align-items:center; justify-content:space-between; padding:18px 24px; }
+    .admin-nav{ display:flex; gap:6px; }
+    .nav-links{ display:none; }
+  }
+  @media (max-width: 620px){
+    .listings-grid{ grid-template-columns:1fr; }
+    .modal-specs{ grid-template-columns:1fr 1fr; }
+    .form-grid{ grid-template-columns:1fr; }
+    .stat-strip .wrap{ justify-content:flex-start; gap:34px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; animation:none !important; }
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--gold); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PUBLIC SITE ============ -->
+<div id="public-view">
+
+  <nav id="site-nav">
+    <div class="wrap">
+      <a href="#hero" class="brand">
+        <div class="mark"></div>
+        <div class="name">BAJSTED <span>PROPERTIES</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#listings">Listings</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Nairobi &amp; beyond</div>
+        <h1>Ground worth <em>building</em> a life on.</h1>
+        <p class="lede">Bajsted Properties Ltd curates homes, apartments, and land across Kenya for buyers, tenants, and investors who want the full picture before they commit.</p>
+        <div class="hero-actions">
+          <a href="#listings" class="btn-primary">Browse listings →</a>
+          <a href="#contact" class="btn-ghost">Talk to an agent</a>
+        </div>
+      </div>
+      <div class="hero-deed">
+        <div class="cap">Sample Title — Karen, Nairobi</div>
+        <div class="row"><span>Reference</span><span>BPL-0192</span></div>
+        <div class="row"><span>Size</span><span>0.5 Acres</span></div>
+        <div class="row"><span>Tenure</span><span>Freehold</span></div>
+        <div class="row"><span>Status</span><span id="hero-deed-status">For Sale</span></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="stat-strip">
+    <div class="wrap">
+      <div class="stat"><div class="num" id="stat-count">—</div><div class="label">Active listings</div></div>
+      <div class="stat"><div class="num">14+</div><div class="label">Years in Nairobi</div></div>
+      <div class="stat"><div class="num">8</div><div class="label">Counties covered</div></div>
+      <div class="stat"><div class="num">100%</div><div class="label">Verified titles</div></div>
+    </div>
+  </div>
+
+  <section class="section" id="listings">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">The register</div>
+          <h2>Current listings</h2>
+        </div>
+        <p>Every property below is verified by our team before it's published — filter by type, purpose, or location.</p>
+      </div>
+
+      <div class="filters">
+        <select id="f-category">
+          <option value="">All categories</option>
+          <option value="House">House</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Land">Land</option>
+          <option value="Commercial">Commercial</option>
+        </select>
+        <select id="f-purpose">
+          <option value="">Sale &amp; Rent</option>
+          <option value="Sale">For Sale</option>
+          <option value="Rent">For Rent</option>
+        </select>
+        <input id="f-search" type="text" placeholder="Search by location or title…">
+      </div>
+
+      <div class="listings-grid" id="listings-grid">
+        <div class="loading-row">Loading listings…</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <blockquote>"A good agent hands you the whole title — not just the photographs."</blockquote>
+        <p>Bajsted Properties Ltd was built on the idea that property decisions deserve full information: verified ownership, honest condition reports, and straight answers about price.</p>
+      </div>
+      <div>
+        <div class="value-list">
+          <div>
+            <div class="v-num">01</div>
+            <h4>Verified titles</h4>
+            <p>We confirm ownership and land status before any listing goes live.</p>
+          </div>
+          <div>
+            <div class="v-num">02</div>
+            <h4>Local expertise</h4>
+            <p>Agents based in the neighbourhoods we list — not a call centre.</p>
+          </div>
+          <div>
+            <div class="v-num">03</div>
+            <h4>Straight pricing</h4>
+            <p>What you see is the asking price — no hidden viewing or agent fees.</p>
+          </div>
+          <div>
+            <div class="v-num">04</div>
+            <h4>End-to-end support</h4>
+            <p>From first viewing through to transfer, one team stays with you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <h3>Speak to Bajsted Properties</h3>
+        <p style="margin-top:10px; color:rgba(246,244,238,0.65);">Call, WhatsApp, or email us directly — a member of the team responds within one business day.</p>
+        <div class="contact-line"><div class="ico">☎</div><a href="tel:+254720865378">0720 865 378</a></div>
+        <div class="contact-line"><div class="ico">✉</div><a href="mailto:info@bajstedproperties.co.ke">info@bajstedproperties.co.ke</a></div>
+        <div class="contact-line"><div class="ico">💬</div><a href="https://wa.me/254720865378?text=Hi%20Bajsted%20Properties%2C%20I%27d%20like%20to%20enquire%20about%20a%20property." target="_blank" rel="noopener">WhatsApp us</a></div>
+        <div class="contact-line"><div class="ico">📍</div><span>Nairobi, Kenya</span></div>
+      </div>
+      <form id="contact-form" onsubmit="return sendEnquiry(event)">
+        <label for="cf-name">Name</label>
+        <input id="cf-name" type="text" required placeholder="Your full name">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" type="email" required placeholder="you@example.com">
+        <label for="cf-msg">Message</label>
+        <textarea id="cf-msg" required placeholder="Tell us what you're looking for…"></textarea>
+        <button type="submit" class="btn-primary" style="align-self:flex-start; background:var(--forest); color:var(--paper);">Send enquiry →</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div>© <span id="year"></span> Bajsted Properties Ltd. All rights reserved.</div>
+      <div><a href="tel:+254720865378">0720 865 378</a> · <a href="mailto:info@bajstedproperties.co.ke">info@bajstedproperties.co.ke</a></div>
+    </div>
+    <div class="wrap admin-strip">
+      <a href="#" onclick="goAdmin(); return false;">Admin login</a>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://wa.me/254720865378?text=Hi%20Bajsted%20Properties%2C%20I%27d%20like%20to%20enquire%20about%20a%20property." target="_blank" rel="noopener" class="wa-float" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+      <path d="M16.02 3C9.4 3 4 8.4 4 15.02c0 2.23.6 4.32 1.66 6.13L4 29l8.02-1.62a12.9 12.9 0 0 0 4 .63h.01c6.62 0 12.02-5.4 12.02-12.02C28.05 8.4 22.65 3 16.02 3zm0 21.9h-.01a10 10 0 0 1-4.99-1.34l-.36-.21-3.72.98.99-3.63-.24-.37a9.9 9.9 0 0 1-1.52-5.31c0-5.48 4.46-9.94 9.95-9.94 2.66 0 5.15 1.04 7.03 2.92a9.87 9.87 0 0 1 2.91 7.03c0 5.48-4.46 9.87-9.95 9.87z"/>
+      <path d="M21.4 18.3c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.24-.46-2.37-1.47-.87-.78-1.46-1.74-1.63-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
+
+  <!-- Property detail modal -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal" style="position:relative;" id="detail-modal-inner"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<!-- ============ ADMIN ============ -->
+<div id="admin-view">
+
+  <div class="admin-login" id="admin-login-screen">
+    <div class="admin-login-card">
+      <h2>Admin sign in</h2>
+      <p>Enter the passcode to manage Bajsted Properties listings.</p>
+      <input type="password" id="admin-pass" placeholder="Passcode" onkeydown="if(event.key==='Enter') tryLogin()">
+      <button onclick="tryLogin()">Sign in</button>
+      <div class="err" id="admin-err">Incorrect passcode. Try again.</div>
+      <a href="#" class="back-link" onclick="exitAdmin(); return false;">← Back to site</a>
+    </div>
+  </div>
+
+  <div class="admin-shell" id="admin-dashboard" style="display:none;">
+    <aside class="admin-side">
+      <div class="brand">
+        <div class="mark"></div>
+        <div class="name">BAJSTED <span style="color:var(--gold-soft);">ADMIN</span></div>
+      </div>
+      <nav class="admin-nav">
+        <a href="#" class="active">Properties</a>
+        <button onclick="exitAdmin()">← View live site</button>
+        <button onclick="adminLogout()">Sign out</button>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-top">
+        <h1>Properties</h1>
+        <button class="btn-add" onclick="openForm()">+ Add property</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Photo</th><th>Title</th><th>Location</th><th>Price</th><th>Type</th><th>Featured</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body">
+            <tr><td colspan="7" class="loading-row">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/edit form -->
+  <div class="admin-form-modal" id="form-modal">
+    <div class="admin-form">
+      <h3 id="form-title">Add property</h3>
+      <form id="property-form" onsubmit="return saveProperty(event)">
+        <input type="hidden" id="p-id">
+        <div class="form-grid">
+          <div class="full">
+            <label>Title</label>
+            <input id="p-title" required placeholder="e.g. 3-Bedroom Bungalow, Runda">
+          </div>
+          <div>
+            <label>Category</label>
+            <select id="p-category">
+              <option>House</option><option>Apartment</option><option>Land</option><option>Commercial</option>
+            </select>
+          </div>
+          <div>
+            <label>Purpose</label>
+            <select id="p-purpose">
+              <option value="Sale">For Sale</option><option value="Rent">For Rent</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>Location</label>
+            <input id="p-location" required placeholder="e.g. Karen, Nairobi">
+          </div>
+          <div>
+            <label>Price (KES)</label>
+            <input id="p-price" type="number" required placeholder="e.g. 18500000">
+          </div>
+          <div>
+            <label>Size</label>
+            <input id="p-size" placeholder="e.g. 1/4 Acre or 180 sqm">
+          </div>
+          <div>
+            <label>Bedrooms</label>
+            <input id="p-beds" type="number" min="0" placeholder="0">
+          </div>
+          <div>
+            <label>Bathrooms</label>
+            <input id="p-baths" type="number" min="0" placeholder="0">
+          </div>
+          <div class="full">
+            <label>Image URL</label>
+            <input id="p-image" placeholder="https://…" oninput="previewImage()">
+            <div class="img-preview" id="p-image-preview"><img id="p-image-preview-img" src="" alt="" style="display:none;"></div>
+          </div>
+          <div class="full">
+            <label>Description</label>
+            <textarea id="p-desc" placeholder="A short description of the property…"></textarea>
+          </div>
+          <div class="full checkbox-row">
+            <input type="checkbox" id="p-featured">
+            <label style="margin:0;">Mark as featured</label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="cancel" onclick="closeForm()">Cancel</button>
+          <button type="submit" class="save">Save property</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="admin-toast"></div>
+</div>
+
+<script>
+/* ---------------- Config ---------------- */
+const ADMIN_PASSCODE = "bajsted2026"; // change this to your own passcode
+const STORAGE_KEY = "bpl-properties";
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const SAMPLE_PROPERTIES = [
+  {
+    id: "seed-1", title: "4-Bedroom Villa, Runda", category:"House", purpose:"Sale",
+    location:"Runda, Nairobi", price:65000000, size:"1/2 Acre", beds:4, baths:4,
+    image:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop",
+    desc:"A gated villa with mature gardens, staff quarters, and a private borehole, in one of Nairobi's most established addresses.",
+    featured:true, date: Date.now()-1000000
+  },
+  {
+    id: "seed-2", title: "2-Bedroom Apartment, Kilimani", category:"Apartment", purpose:"Rent",
+    location:"Kilimani, Nairobi", price:95000, size:"110 sqm", beds:2, baths:2,
+    image:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1200&auto=format&fit=crop",
+    desc:"A modern apartment close to Yaya Centre, with backup power, a gym, and secure underground parking.",
+    featured:true, date: Date.now()-900000
+  },
+  {
+    id: "seed-3", title: "Half-Acre Plot, Kiambu Road", category:"Land", purpose:"Sale",
+    location:"Kiambu Road", price:12000000, size:"1/2 Acre", beds:0, baths:0,
+    image:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1200&auto=format&fit=crop",
+    desc:"A ready-to-build plot with title deed in hand, water and electricity at the road, ten minutes from the highway.",
+    featured:false, date: Date.now()-800000
+  },
+  {
+    id: "seed-4", title: "Office Suite, Westlands", category:"Commercial", purpose:"Rent",
+    location:"Westlands, Nairobi", price:180000, size:"200 sqm", beds:0, baths:2,
+    image:"https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop",
+    desc:"Fitted office space in a prime Westlands tower, with fibre internet, a boardroom, and 24-hour security.",
+    featured:false, date: Date.now()-700000
+  },
+  {
+    id: "seed-5", title: "3-Bedroom Townhouse, Lavington", category:"House", purpose:"Sale",
+    location:"Lavington, Nairobi", price:38000000, size:"250 sqm", beds:3, baths:3,
+    image:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop",
+    desc:"A quiet townhouse in a small gated development, walking distance from Lavington Mall.",
+    featured:true, date: Date.now()-600000
+  },
+  {
+    id: "seed-6", title: "Studio Apartment, Kileleshwa", category:"Apartment", purpose:"Rent",
+    location:"Kileleshwa, Nairobi", price:45000, size:"55 sqm", beds:1, baths:1,
+    image:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop",
+    desc:"A compact, newly renovated studio ideal for young professionals, with fibre and reserved parking.",
+    featured:false, date: Date.now()-500000
+  }
+];
+
+let properties = [];
+let currentFilters = { category:"", purpose:"", search:"" };
+
+/* ---------------- Storage helpers ---------------- */
+async function loadProperties(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, true);
+    if(res && res.value){
+      properties = JSON.parse(res.value);
+    } else {
+      properties = SAMPLE_PROPERTIES;
+      await window.storage.set(STORAGE_KEY, JSON.stringify(properties), true);
+    }
+  } catch(err){
+    // key doesn't exist yet — seed it
+    try{
+      properties = SAMPLE_PROPERTIES;
+      await window.storage.set(STORAGE_KEY, JSON.stringify(properties), true);
+    } catch(e2){
+      console.error("Storage seed failed:", e2);
+      properties = SAMPLE_PROPERTIES;
+    }
+  }
+  renderListings();
+  renderAdminTable();
+}
+
+async function persistProperties(){
+  try{
+    const result = await window.storage.set(STORAGE_KEY, JSON.stringify(properties), true);
+    if(!result){ showToast("Couldn't save — please try again.", true); return false; }
+    return true;
+  } catch(err){
+    console.error("Storage save error:", err);
+    showToast("Couldn't save — please try again.", true);
+    return false;
+  }
+}
+
+/* ---------------- Formatting ---------------- */
+function formatPrice(p, purpose){
+  const num = Number(p) || 0;
+  const formatted = "KES " + num.toLocaleString("en-KE");
+  return purpose === "Rent" ? formatted + " /mo" : formatted;
+}
+
+/* ---------------- Public: render listings ---------------- */
+function renderListings(){
+  const grid = document.getElementById('listings-grid');
+  document.getElementById('stat-count').textContent = properties.length;
+
+  let list = properties.filter(p => {
+    if(currentFilters.category && p.category !== currentFilters.category) return false;
+    if(currentFilters.purpose && p.purpose !== currentFilters.purpose) return false;
+    if(currentFilters.search){
+      const q = currentFilters.search.toLowerCase();
+      if(!p.title.toLowerCase().includes(q) && !p.location.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  }).sort((a,b) => (b.date||0) - (a.date||0));
+
+  if(list.length === 0){
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No listings match those filters yet. Try clearing a filter or check back soon.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(p => `
+    <div class="property-card" onclick="openDetail('${p.id}')">
+      <div class="img-wrap">
+        <img src="${escapeAttr(p.image || '')}" alt="${escapeAttr(p.title)}" loading="lazy">
+        <div class="stamp ${p.purpose==='Rent'?'rent':''}">${p.purpose === 'Rent' ? 'For Rent' : 'For Sale'}</div>
+        ${p.featured ? '<div class="featured-tag">Featured</div>' : ''}
+      </div>
+      <div class="card-body">
+        <div class="price">${formatPrice(p.price, p.purpose)}</div>
+        <h3>${escapeHtml(p.title)}</h3>
+        <div class="loc">📍 ${escapeHtml(p.location)}</div>
+        <div class="perf-row">
+          ${p.beds ? `<span><b>${p.beds}</b> bed</span>` : ''}
+          ${p.baths ? `<span><b>${p.baths}</b> bath</span>` : ''}
+          ${p.size ? `<span><b>${escapeHtml(p.size)}</b></span>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openDetail(id){
+  const p = properties.find(x => x.id === id);
+  if(!p) return;
+  const modal = document.getElementById('detail-modal');
+  document.getElementById('detail-modal-inner').innerHTML = `
+    <button class="modal-close" onclick="closeDetail()">✕</button>
+    <div class="modal-img"><img src="${escapeAttr(p.image||'')}" alt="${escapeAttr(p.title)}"></div>
+    <div class="modal-body">
+      <div class="modal-top">
+        <div>
+          <div class="stamp ${p.purpose==='Rent'?'rent':''}" style="position:static; display:inline-block; margin-bottom:10px;">${p.purpose==='Rent'?'For Rent':'For Sale'}</div>
+          <h2>${escapeHtml(p.title)}</h2>
+          <div class="loc" style="margin-top:6px;">📍 ${escapeHtml(p.location)}</div>
+        </div>
+        <div class="price">${formatPrice(p.price, p.purpose)}</div>
+      </div>
+      <div class="modal-specs">
+        <div><div class="s-num">${p.beds||0}</div><div class="s-label">Bedrooms</div></div>
+        <div><div class="s-num">${p.baths||0}</div><div class="s-label">Bathrooms</div></div>
+        <div><div class="s-num">${escapeHtml(p.size||'—')}</div><div class="s-label">Size</div></div>
+        <div><div class="s-num">${escapeHtml(p.category)}</div><div class="s-label">Category</div></div>
+      </div>
+      <p class="desc">${escapeHtml(p.desc || 'No description provided yet.')}</p>
+      <div class="modal-actions">
+        <a class="btn-primary" style="background:var(--forest); color:var(--paper);" href="tel:+254720865378">Call 0720 865 378</a>
+        <a class="btn-ghost" style="border-color:var(--line); color:var(--ink);" href="mailto:info@bajstedproperties.co.ke?subject=${encodeURIComponent('Enquiry: ' + p.title)}">Email about this property</a>
+      </div>
+    </div>
+  `;
+  modal.classList.add('open');
+}
+function closeDetail(){ document.getElementById('detail-modal').classList.remove('open'); }
+document.getElementById('detail-modal').addEventListener('click', (e)=>{ if(e.target.id==='detail-modal') closeDetail(); });
+
+document.getElementById('f-category').addEventListener('change', e=>{ currentFilters.category = e.target.value; renderListings(); });
+document.getElementById('f-purpose').addEventListener('change', e=>{
+  const v = e.target.value;
+  currentFilters.purpose = v === 'Sale' ? 'Sale' : (v === 'Rent' ? 'Rent' : '');
+  renderListings();
+});
+document.getElementById('f-search').addEventListener('input', e=>{ currentFilters.search = e.target.value; renderListings(); });
+
+function sendEnquiry(e){
+  e.preventDefault();
+  const name = document.getElementById('cf-name').value;
+  const email = document.getElementById('cf-email').value;
+  const msg = document.getElementById('cf-msg').value;
+  const subject = encodeURIComponent("Website enquiry from " + name);
+  const body = encodeURIComponent(msg + "\n\n— " + name + " (" + email + ")");
+  window.location.href = `mailto:info@bajstedproperties.co.ke?subject=${subject}&body=${body}`;
+  showToast("Opening your email client…");
+  return false;
+}
+
+function showToast(msg, isError){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = isError ? '#B3452F' : 'var(--ink)';
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 2600);
+}
+function adminToast(msg, isError){
+  const t = document.getElementById('admin-toast');
+  t.textContent = msg;
+  t.style.background = isError ? '#B3452F' : 'var(--ink)';
+  t.classList.add('show');
+  setTimeout(()=> t.classList.remove('show'), 2600);
+}
+
+function escapeHtml(str){
+  return String(str||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function escapeAttr(str){ return escapeHtml(str); }
+
+/* ---------------- Admin: navigation ---------------- */
+function goAdmin(){
+  document.body.classList.add('admin-mode');
+  const loggedIn = sessionStorage_safe_get('bpl-admin-session');
+  if(loggedIn === 'true'){
+    showDashboard();
+  } else {
+    document.getElementById('admin-login-screen').style.display = 'flex';
+    document.getElementById('admin-dashboard').style.display = 'none';
+  }
+  window.scrollTo(0,0);
+}
+function exitAdmin(){
+  document.body.classList.remove('admin-mode');
+  window.scrollTo(0,0);
+}
+function adminLogout(){
+  sessionStorage_safe_set('bpl-admin-session', 'false');
+  document.getElementById('admin-login-screen').style.display = 'flex';
+  document.getElementById('admin-dashboard').style.display = 'none';
+  document.getElementById('admin-pass').value = '';
+}
+function tryLogin(){
+  const val = document.getElementById('admin-pass').value;
+  if(val === ADMIN_PASSCODE){
+    sessionStorage_safe_set('bpl-admin-session', 'true');
+    document.getElementById('admin-err').style.display = 'none';
+    showDashboard();
+  } else {
+    document.getElementById('admin-err').style.display = 'block';
+  }
+}
+function showDashboard(){
+  document.getElementById('admin-login-screen').style.display = 'none';
+  document.getElementById('admin-dashboard').style.display = 'grid';
+  renderAdminTable();
+}
+// In-memory fallback since artifacts should avoid real sessionStorage; kept in a JS var instead.
+let _sessionFlags = {};
+function sessionStorage_safe_get(k){ return _sessionFlags[k]; }
+function sessionStorage_safe_set(k,v){ _sessionFlags[k] = v; }
+
+/* ---------------- Admin: table ---------------- */
+function renderAdminTable(){
+  const body = document.getElementById('admin-table-body');
+  if(properties.length === 0){
+    body.innerHTML = '<tr><td colspan="7" class="loading-row">No properties yet. Add your first listing.</td></tr>';
+    return;
+  }
+  body.innerHTML = properties.slice().sort((a,b)=>(b.date||0)-(a.date||0)).map(p => `
+    <tr>
+      <td><img src="${escapeAttr(p.image||'')}" alt=""></td>
+      <td>${escapeHtml(p.title)}</td>
+      <td>${escapeHtml(p.location)}</td>
+      <td>${formatPrice(p.price, p.purpose)}</td>
+      <td><span class="badge ${p.purpose==='Rent'?'rent':'sale'}">${p.purpose==='Rent'?'Rent':'Sale'}</span></td>
+      <td>${p.featured ? '★' : '—'}</td>
+      <td class="actions">
+        <button class="edit-btn" onclick="openForm('${p.id}')">Edit</button>
+        <button class="del-btn" onclick="deleteProperty('${p.id}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+/* ---------------- Admin: form ---------------- */
+function openForm(id){
+  document.getElementById('property-form').reset();
+  document.getElementById('p-image-preview-img').style.display = 'none';
+  if(id){
+    const p = properties.find(x => x.id === id);
+    document.getElementById('form-title').textContent = 'Edit property';
+    document.getElementById('p-id').value = p.id;
+    document.getElementById('p-title').value = p.title;
+    document.getElementById('p-category').value = p.category;
+    document.getElementById('p-purpose').value = p.purpose;
+    document.getElementById('p-location').value = p.location;
+    document.getElementById('p-price').value = p.price;
+    document.getElementById('p-size').value = p.size;
+    document.getElementById('p-beds').value = p.beds;
+    document.getElementById('p-baths').value = p.baths;
+    document.getElementById('p-image').value = p.image;
+    document.getElementById('p-desc').value = p.desc;
+    document.getElementById('p-featured').checked = !!p.featured;
+    previewImage();
+  } else {
+    document.getElementById('form-title').textContent = 'Add property';
+    document.getElementById('p-id').value = '';
+  }
+  document.getElementById('form-modal').classList.add('open');
+}
+function closeForm(){ document.getElementById('form-modal').classList.remove('open'); }
+document.getElementById('form-modal').addEventListener('click', e=>{ if(e.target.id==='form-modal') closeForm(); });
+
+function previewImage(){
+  const url = document.getElementById('p-image').value;
+  const img = document.getElementById('p-image-preview-img');
+  if(url){ img.src = url; img.style.display = 'block'; } else { img.style.display = 'none'; }
+}
+
+async function saveProperty(e){
+  e.preventDefault();
+  const id = document.getElementById('p-id').value;
+  const data = {
+    id: id || ('p-' + Date.now()),
+    title: document.getElementById('p-title').value.trim(),
+    category: document.getElementById('p-category').value,
+    purpose: document.getElementById('p-purpose').value,
+    location: document.getElementById('p-location').value.trim(),
+    price: Number(document.getElementById('p-price').value) || 0,
+    size: document.getElementById('p-size').value.trim(),
+    beds: Number(document.getElementById('p-beds').value) || 0,
+    baths: Number(document.getElementById('p-baths').value) || 0,
+    image: document.getElementById('p-image').value.trim(),
+    desc: document.getElementById('p-desc').value.trim(),
+    featured: document.getElementById('p-featured').checked,
+    date: id ? (properties.find(x=>x.id===id)?.date || Date.now()) : Date.now()
+  };
+
+  if(id){
+    const idx = properties.findIndex(x => x.id === id);
+    if(idx > -1) properties[idx] = data;
+  } else {
+    properties.push(data);
+  }
+
+  const ok = await persistProperties();
+  if(ok){
+    adminToast("Property saved.");
+    closeForm();
+    renderAdminTable();
+    renderListings();
+  }
+  return false;
+}
+
+async function deleteProperty(id){
+  if(!confirm("Delete this property? This can't be undone.")) return;
+  properties = properties.filter(x => x.id !== id);
+  const ok = await persistProperties();
+  if(ok){
+    adminToast("Property deleted.");
+    renderAdminTable();
+    renderListings();
+  }
+}
+
+/* ---------------- Init ---------------- */
+loadProperties();
+</script>
+</body>
+</html>
